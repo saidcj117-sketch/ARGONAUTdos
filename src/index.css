@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #03050d;
+    color: #e7ecf3;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .font-display {
+    font-family: 'Chakra Petch', 'Inter', sans-serif;
+    letter-spacing: 0.04em;
+  }
+  .font-mono-tech {
+    font-family: 'Chakra Petch', monospace;
+    letter-spacing: 0.05em;
+  }
+}
+
+@layer components {
+  .panel {
+    background: linear-gradient(160deg, rgba(13, 20, 40, 0.92), rgba(7, 11, 26, 0.92));
+    border: 1px solid rgba(64, 96, 150, 0.22);
+    border-radius: 14px;
+  }
+  @media (min-width: 769px) {
+    .panel {
+      backdrop-filter: blur(10px);
+    }
+  }
+  .panel-glow {
+    box-shadow: 0 0 40px rgba(40, 80, 160, 0.08), inset 0 1px 0 rgba(120, 160, 220, 0.08);
+  }
+  .hud-line {
+    background: linear-gradient(90deg, transparent, rgba(80, 130, 200, 0.5), transparent);
+    height: 1px;
+  }
+  .grid-overlay {
+    background-image:
+      linear-gradient(rgba(60, 100, 170, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(60, 100, 170, 0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .clip-notch {
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .title-argonaut {
+    text-shadow: 0 0 24px rgba(255, 255, 255, 0.08);
+    transform: scaleX(1.02);
+  }
+}
+
+@layer utilities {
+  .animate-twinkle {
+    animation: twinkle 4s ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .animate-pulse-ring {
+    animation: pulse-ring 2.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(0.6); opacity: 1; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+  .animate-spin-slow {
+    animation: spin-slow 120s linear infinite;
+  }
+  @keyframes spin-slow {
+    to { transform: rotate(360deg); }
+  }
+  .animate-scan {
+    animation: scan 3s ease-in-out infinite;
+  }
+  @keyframes scan {
+    0%, 100% { transform: translateY(-100%); opacity: 0; }
+    50% { transform: translateY(100%); opacity: 0.5; }
+  }
+  .fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .slide-in-right {
+    animation: slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .scale-in {
+    animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.94); }
+    to { opacity: 1; transform: scale(1); }
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: rgba(10, 16, 30, 0.5); }
+::-webkit-scrollbar-thumb { background: rgba(80, 120, 180, 0.4); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(100, 150, 210, 0.6); }
+
+/* Range slider styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  background: linear-gradient(90deg, rgba(60, 100, 170, 0.3), rgba(60, 100, 170, 0.15));
+  height: 4px;
+  border-radius: 2px;
+}
+input[type="range"]::-moz-range-track {
+  background: rgba(60, 100, 170, 0.3);
+  height: 4px;
+  border-radius: 2px;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -7px;
+  background: #5b8def;
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(91, 141, 239, 0.5);
+  border: 2px solid #0a1020;
+}
+input[type="range"]::-moz-range-thumb {
+  background: #5b8def;
+  height: 18px;
+  width: 18px;
+  border-radius: 50%;
+  border: 2px solid #0a1020;
+  box-shadow: 0 0 12px rgba(91, 141, 239, 0.5);
+}
